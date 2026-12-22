@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 02: Teaching a Machine — How AI Learns</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-chapter="ch2">
+  <header class="site-header">
+    <div class="header-top">
+      <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>How AI Learns</a>
+      <span class="progress-text" id="progress-text">0 / 8 chapters complete</span>
+    </div>
+    <nav class="chapter-rail" id="chapter-rail" aria-label="Chapter navigation">
+      <a href="../index.html">Hub</a>
+      <a href="chapter-01.html" data-ch="ch1">01 <span>Humans</span></a>
+      <a href="chapter-02.html" data-ch="ch2">02 <span>Teaching</span></a>
+      <a href="chapter-03.html" data-ch="ch3">03 <span>Patterns</span></a>
+      <a href="chapter-04.html" data-ch="ch4">04 <span>Predict</span></a>
+      <a href="chapter-05.html" data-ch="ch5">05 <span>Mistakes</span></a>
+      <a href="chapter-06.html" data-ch="ch6">06 <span>Networks</span></a>
+      <a href="chapter-07.html" data-ch="ch7">07 <span>LLMs</span></a>
+      <a href="chapter-08.html" data-ch="ch8">08 <span>Limits</span></a>
+    </nav>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+  </header>
+
+  <main>
+    <header class="lesson-header">
+      <div class="lesson-meta">
+        <span class="ch-num">Chapter 02 of 08</span>
+        <span class="lesson-badge" id="lesson-badge">In progress</span>
+      </div>
+      <h1>Teaching a Machine</h1>
+      <p class="ch-lead">What if, instead of writing thousands of brittle <code>if / else</code> rules, we simply showed a computer examples paired with the right answers?</p>
+    </header>
+
+    <section class="lesson-block">
+      <span class="step-tag">Everyday understanding</span>
+      <h2>Flashcards for a computer</h2>
+      <p>Traditional software obeys exact recipes: “if a button is clicked, save the file.” That works great for calculators, but falls apart when describing real-world objects like photos, voices, or fruit.</p>
+      <p>Machine learning flips the recipe: we act like a teacher holding up flashcards—showing an item on the front and giving the right answer on the back.</p>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Real-world examples</span>
+      <h2>Where humans teach by example</h2>
+      <div class="examples-grid">
+        <div class="example-card"><strong>Photo apps</strong><p>Millions of photos tagged “beach,” “cat,” or “sunset” help your phone search images without manual filenames.</p></div>
+        <div class="example-card orange"><strong>Medical scans</strong><p>Doctors carefully label X-rays and MRIs so diagnostic tools can learn to flag suspicious regions.</p></div>
+        <div class="example-card"><strong>Traffic signs</strong><p>Self-driving systems study countless daylight, rain, and nighttime photos of stop signs and speed limits.</p></div>
+      </div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Interactive experiment</span>
+      <h2>Label six fruits and fill machine memory</h2>
+      <p>Attach a label to each of the six fruits below. Notice that the technical vocabulary will only appear <strong>after</strong> you finish sorting all six!</p>
+      <div class="exp-grid two-col mt-sm">
+        <div class="panel">
+          <span class="panel-title">Step 1 · Label each fruit</span>
+          <div class="tray-card">
+            <div id="ch2-svg"></div>
+            <div>
+              <p class="card-name" id="ch2-name">Red Apple</p>
+              <p class="card-desc" id="ch2-desc">Round, smooth, stem on top</p>
+            </div>
+          </div>
+          <div class="btn-row" id="ch2-btns">
+            <button type="button" class="btn btn-sm btn-orange" data-label="apple">Apple</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-label="banana">Banana</button>
+            <button type="button" class="btn btn-sm btn-blue" data-label="orange">Orange</button>
+          </div>
+          <p class="hint" id="ch2-hint">Fruit 1 of 6 — choose a label to store it in machine memory.</p>
+        </div>
+
+        <div class="panel">
+          <span class="panel-title">Machine memory buckets</span>
+          <div class="buckets">
+            <div class="bucket"><strong>Apple</strong><div class="bucket-items" id="bucket-apple"></div></div>
+            <div class="bucket"><strong>Banana</strong><div class="bucket-items" id="bucket-banana"></div></div>
+            <div class="bucket"><strong>Orange</strong><div class="bucket-items" id="bucket-orange"></div></div>
+          </div>
+          <div class="unfamiliar-box hidden" id="ch2-test-box">
+            <span class="panel-title">Step 2 · Test an unfamiliar fruit</span>
+            <p class="hint mt-xs" id="ch2-unfamiliar-desc"></p>
+            <div class="btn-row mt-xs">
+              <button type="button" class="btn btn-sm btn-primary" id="ch2-test-btn">Ask the machine to predict</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="ch2-reset">Start over</button>
+            </div>
+            <p class="hint" id="ch2-test-out" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="term-row hidden" id="ch2-terms">
+        <div><strong>Examples</strong><br>The 6 fruits you showed the computer.</div>
+        <div><strong>Labels</strong><br>The names (Apple, Banana, Orange) you attached.</div>
+        <div><strong>Training data</strong><br>All the labeled examples stored in the buckets.</div>
+        <div><strong>Training</strong><br>Studying those examples so the machine can guess new ones.</div>
+      </div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Under the hood</span>
+      <h2>Supervised learning</h2>
+      <p>Because you supplied both the items and their correct names, this style of teaching is called <strong>supervised learning</strong>.</p>
+      <details class="hood-drawer">
+        <summary>Go deeper: other ways machines learn</summary>
+        <p>Not every task has labeled flashcards. In <strong>unsupervised learning</strong>, machines group unlabeled data by similarity. In <strong>reinforcement learning</strong>, an agent tries actions in an environment and learns from rewards and penalties (like learning to play Go or balance a robot).</p>
+      </details>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Knowledge check</span>
+      <div class="quiz-box" data-quiz="ch2"></div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Chapter summary</span>
+      <ul class="summary-list">
+        <li>Learning from labeled examples replaces brittle hand-written rules.</li>
+        <li><strong>Training data</strong> = examples paired with their <strong>labels</strong>.</li>
+        <li>If a category has zero examples in memory, the machine cannot recognise it later.</li>
+      </ul>
+    </section>
+
+    <nav class="chapter-pager" aria-label="Previous and next chapter">
+      <a class="pager-link" href="chapter-01.html">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-title">01 · How Do Humans Learn?</span>
+        <span class="pager-preview">Spot shared patterns across five animals</span>
+      </a>
+      <a class="pager-link next" href="chapter-03.html">
+        <span class="pager-dir">Next chapter →</span>
+        <span class="pager-title">03 · How Does It Find Patterns?</span>
+        <span class="pager-preview">Switch to an Email Spam Detector and map clues visually</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>How AI Learns · Chapter 02 · Built with plain HTML, CSS, and JavaScript.</p>
+  </footer>
+  <script src="../data.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

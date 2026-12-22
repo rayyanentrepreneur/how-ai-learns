@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 05: How Does AI Learn From Mistakes? — How AI Learns</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-chapter="ch5">
+  <header class="site-header">
+    <div class="header-top">
+      <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>How AI Learns</a>
+      <span class="progress-text" id="progress-text">0 / 8 chapters complete</span>
+    </div>
+    <nav class="chapter-rail" id="chapter-rail" aria-label="Chapter navigation">
+      <a href="../index.html">Hub</a>
+      <a href="chapter-01.html" data-ch="ch1">01 <span>Humans</span></a>
+      <a href="chapter-02.html" data-ch="ch2">02 <span>Teaching</span></a>
+      <a href="chapter-03.html" data-ch="ch3">03 <span>Patterns</span></a>
+      <a href="chapter-04.html" data-ch="ch4">04 <span>Predict</span></a>
+      <a href="chapter-05.html" data-ch="ch5">05 <span>Mistakes</span></a>
+      <a href="chapter-06.html" data-ch="ch6">06 <span>Networks</span></a>
+      <a href="chapter-07.html" data-ch="ch7">07 <span>LLMs</span></a>
+      <a href="chapter-08.html" data-ch="ch8">08 <span>Limits</span></a>
+    </nav>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+  </header>
+
+  <main>
+    <header class="lesson-header">
+      <div class="lesson-meta">
+        <span class="ch-num">Chapter 05 of 08 · Email Spam Detector (Part 3 of 3)</span>
+        <span class="lesson-badge" id="lesson-badge">In progress</span>
+      </div>
+      <h1>How Does AI Learn From Mistakes?</h1>
+      <p class="ch-lead">What happens when somebody accidentally teaches the machine that a <strong>normal email is spam</strong>? Even one wrong label can push a nearby prediction off track.</p>
+    </header>
+
+    <section class="lesson-block">
+      <span class="step-tag">Everyday understanding</span>
+      <h2>Garbage in, mistakes out</h2>
+      <p>If someone teaches a friend the wrong definition of a word, your friend will keep using it incorrectly until someone points out the mistake. Machines behave the same way: they trust the labels inside their training data.</p>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Real-world examples</span>
+      <h2>How data errors cause real issues</h2>
+      <div class="examples-grid">
+        <div class="example-card"><strong>Spam button accidents</strong><p>Marking an airline receipt as spam can temporarily make similar travel confirmations vanish into your junk folder.</p></div>
+        <div class="example-card orange"><strong>Mislabelled medical data</strong><p>Even a small percentage of wrong labels in diagnostic datasets reduces accuracy across every patient tested later.</p></div>
+      </div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Interactive experiment</span>
+      <h2>Find and fix the mislabelled bank email</h2>
+      <p>Inspect the five training emails on the left. One normal bank statement was accidentally labelled <strong>spam</strong>. Click its label to fix it, then press <strong>Run classifier again</strong>.</p>
+
+      <div class="panel mt-sm">
+        <div class="exp-grid two-col">
+          <div>
+            <span class="control-label">Training emails (click the bank statement’s label)</span>
+            <ul class="fix-list" id="ch5-list"></ul>
+            <div class="btn-row mt-sm">
+              <button type="button" class="btn btn-sm btn-primary" id="ch5-retrain">Run classifier again</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="ch5-reset">Reset</button>
+            </div>
+          </div>
+
+          <div class="compare-box">
+            <span class="control-label">New email to classify (Actual: Normal)</span>
+            <p class="email-subject mt-xs">“Monthly savings account summary is now available.”</p>
+            <p class="email-meta">Suspicious links: 2.1 · Urgency words: 1.6</p>
+            <div class="comparison-bars mt-sm">
+              <div>
+                <div class="compare-meta"><span>Before correction</span><strong id="ch5-before-l">Spam · 67% vote share</strong></div>
+                <div class="bar-track"><div class="bar-fill bar-orange" id="ch5-before-b" style="width:67%"></div></div>
+              </div>
+              <div>
+                <div class="compare-meta"><span>After correction</span><strong id="ch5-after-l">Spam · 67% vote share</strong></div>
+                <div class="bar-track"><div class="bar-fill bar-orange" id="ch5-after-b" style="width:67%"></div></div>
+              </div>
+            </div>
+            <p class="result-why" id="ch5-verdict" aria-live="polite">Fix the bank statement label from spam to normal, then run the classifier again.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Under the hood</span>
+      <h2>Updating stored data vs. updating neural weights</h2>
+      <p>Because this experiment uses <strong>nearest neighbours</strong>, fixing the bank statement updates the <em>collection of examples</em> the algorithm compares against—it does <strong>not</strong> adjust neural-network weights.</p>
+      <details class="hood-drawer">
+        <summary>Go deeper: how neural networks improve &amp; chat AI myth</summary>
+        <p>Neural networks learn from mistakes by adjusting internal numeric <strong>parameters</strong> (weights) to reduce prediction error during training cycles. Also important: <strong>most deployed AI tools do NOT automatically retrain their underlying model every time you correct them in a chat.</strong> Adding more examples also does not guarantee better performance if those examples are noisy, duplicated, or miss key cases.</p>
+      </details>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Knowledge check</span>
+      <div class="quiz-box" data-quiz="ch5"></div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Chapter summary</span>
+      <ul class="summary-list">
+        <li>Even a single mislabelled neighbour can flip a nearby prediction.</li>
+        <li>Training data quality matters as much as dataset size.</li>
+        <li>Updating stored examples (k-NN) is different from updating internal weights (neural networks).</li>
+      </ul>
+    </section>
+
+    <nav class="chapter-pager" aria-label="Previous and next chapter">
+      <a class="pager-link" href="chapter-04.html">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-title">04 · How Does AI Make Predictions?</span>
+        <span class="pager-preview">Classify a mystery email with k-nearest neighbours</span>
+      </a>
+      <a class="pager-link next" href="chapter-06.html">
+        <span class="pager-dir">Next chapter →</span>
+        <span class="pager-title">06 · Inside an Artificial Neural Network</span>
+        <span class="pager-preview">Play with weights, sigmoid math, and live signal pulses</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>How AI Learns · Chapter 05 · Built with plain HTML, CSS, and JavaScript.</p>
+  </footer>
+  <script src="../data.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

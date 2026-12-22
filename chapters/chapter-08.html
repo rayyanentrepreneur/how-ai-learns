@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 08: When and Why Does AI Get Things Wrong? — How AI Learns</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-chapter="ch8">
+  <header class="site-header">
+    <div class="header-top">
+      <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>How AI Learns</a>
+      <span class="progress-text" id="progress-text">0 / 8 chapters complete</span>
+    </div>
+    <nav class="chapter-rail" id="chapter-rail" aria-label="Chapter navigation">
+      <a href="../index.html">Hub</a>
+      <a href="chapter-01.html" data-ch="ch1">01 <span>Humans</span></a>
+      <a href="chapter-02.html" data-ch="ch2">02 <span>Teaching</span></a>
+      <a href="chapter-03.html" data-ch="ch3">03 <span>Patterns</span></a>
+      <a href="chapter-04.html" data-ch="ch4">04 <span>Predict</span></a>
+      <a href="chapter-05.html" data-ch="ch5">05 <span>Mistakes</span></a>
+      <a href="chapter-06.html" data-ch="ch6">06 <span>Networks</span></a>
+      <a href="chapter-07.html" data-ch="ch7">07 <span>LLMs</span></a>
+      <a href="chapter-08.html" data-ch="ch8">08 <span>Limits</span></a>
+    </nav>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+  </header>
+
+  <main>
+    <header class="lesson-header">
+      <div class="lesson-meta">
+        <span class="ch-num">Chapter 08 of 08</span>
+        <span class="lesson-badge" id="lesson-badge">In progress</span>
+      </div>
+      <h1>When and Why Does AI Get Things Wrong?</h1>
+      <p class="ch-lead">If AI learns from so much information, why does it still make confident mistakes? Explore two major causes: <strong>unbalanced training data</strong> and <strong>plausible-sounding hallucinations</strong>.</p>
+    </header>
+
+    <section class="lesson-block">
+      <span class="step-tag">Real-world examples</span>
+      <h2>Where bias and blind spots appear</h2>
+      <div class="examples-grid">
+        <div class="example-card"><strong>Underrepresented cases</strong><p>If a camera model mostly trains in bright daylight, it can fail reliably at night or in heavy fog.</p></div>
+        <div class="example-card orange"><strong>Shortcut learning</strong><p>A wolf vs. husky classifier famously learned to look for <em>snow in the background</em> instead of the animal itself.</p></div>
+        <div class="example-card"><strong>Hallucinated citations</strong><p>A language model can invent realistic-looking paper titles or wrong capitals because they sound statistically plausible.</p></div>
+      </div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Experiment A · Unbalanced vs. Balanced Dataset</span>
+      <h2>Watch a single shortcut break—and recover</h2>
+      <p>Step through all three stages below. The unbalanced set has 6 red apples, 3 green pears, and <strong>0 green apples</strong>—causing the machine to guess by color instead of shape.</p>
+
+      <div class="panel mt-sm">
+        <div class="exp3-toolbar">
+          <div class="segmented" role="group" aria-label="Dataset stage">
+            <button type="button" class="seg-btn is-active" id="ch8-s1">1. Unbalanced</button>
+            <button type="button" class="seg-btn" id="ch8-s2">2. +1 Green Apple</button>
+            <button type="button" class="seg-btn" id="ch8-s3">3. Balanced</button>
+          </div>
+          <span class="panel-meta" id="ch8-count">9 examples</span>
+        </div>
+
+        <div class="exp-grid two-col">
+          <div>
+            <div class="dataset-grid" id="ch8-grid"></div>
+            <p class="hint" id="ch8-bias-note"></p>
+          </div>
+          <div class="compare-box">
+            <span class="control-label">Test item: <strong class="text-blue">Green Apple</strong></span>
+            <div class="test-icon-row">
+              <div id="ch8-test-svg" aria-hidden="true"></div>
+              <p class="test-caption">Watch the live inverse-distance weighted 5-NN prediction flip as counterexamples are added.</p>
+            </div>
+            <div class="comparison-bars" aria-live="polite">
+              <div>
+                <div class="compare-meta"><span>Stage 1 baseline</span><strong id="ch8-before-l">Pear · 62% · Wrong</strong></div>
+                <div class="bar-track"><div class="bar-fill bar-orange" id="ch8-before-b" style="width:62%"></div></div>
+              </div>
+              <div>
+                <div class="compare-meta"><span>Current stage</span><strong id="ch8-after-l">Pear · 62% · Wrong</strong></div>
+                <div class="bar-track"><div class="bar-fill bar-orange" id="ch8-after-b" style="width:62%"></div></div>
+              </div>
+            </div>
+            <p class="result-why" id="ch8-verdict"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Experiment B · Plausible vs. True</span>
+      <h2>Why AI “hallucinates”</h2>
+      <p>Read the sentence below. Is it factually true?</p>
+      <div class="panel mt-sm">
+        <p class="halluc-sentence">“The capital of Australia is <mark id="ch8-hword">Sydney</mark>.”</p>
+        <div class="btn-row mt-xs">
+          <button type="button" class="btn btn-sm btn-ghost" id="ch8-true-btn">True</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="ch8-false-btn">False</button>
+        </div>
+        <p class="feedback-strip hidden" id="ch8-hfeedback" aria-live="polite"></p>
+      </div>
+      <details class="hood-drawer">
+        <summary>Go deeper: plausibility vs. truth verification</summary>
+        <p>A next-token predictor optimizes for what <em>sounds likely</em> given its training text—not whether a claim is verified against objective reality. Always double-check important dates, citations, medical claims, and code outputs from AI systems.</p>
+      </details>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Knowledge check</span>
+      <div class="quiz-box" data-quiz="ch8"></div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Final takeaway</span>
+      <blockquote class="closing-quote">“AI isn't magically born knowing the answers. It learns patterns, makes predictions, and sometimes gets things spectacularly wrong.”</blockquote>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="../index.html">Back to learning roadmap</a>
+        <a class="btn btn-ghost" href="chapter-01.html">Start again from Chapter 01</a>
+      </div>
+    </section>
+
+    <nav class="chapter-pager" aria-label="Previous chapter">
+      <a class="pager-link" href="chapter-07.html">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-title">07 · How Does ChatGPT Generate Text?</span>
+        <span class="pager-preview">Tokenisation, probabilities, and transformers</span>
+      </a>
+      <a class="pager-link next" href="../index.html">
+        <span class="pager-dir">Finish →</span>
+        <span class="pager-title">Learning Roadmap</span>
+        <span class="pager-preview">Review all 8 completed chapters</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>How AI Learns · Chapter 08 · Built with plain HTML, CSS, and JavaScript.</p>
+  </footer>
+  <script src="../data.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

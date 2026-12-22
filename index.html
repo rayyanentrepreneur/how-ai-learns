@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Does AI Learn Without Explicitly Programming Every Possible Answer?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="header-top">
+      <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span>How AI Learns</a>
+      <span class="progress-text" id="progress-text">0 / 8 chapters complete</span>
+    </div>
+    <nav class="chapter-rail" id="chapter-rail" aria-label="Chapter navigation">
+      <a href="chapters/chapter-01.html" data-ch="ch1">01 <span>Humans</span></a>
+      <a href="chapters/chapter-02.html" data-ch="ch2">02 <span>Teaching</span></a>
+      <a href="chapters/chapter-03.html" data-ch="ch3">03 <span>Patterns</span></a>
+      <a href="chapters/chapter-04.html" data-ch="ch4">04 <span>Predict</span></a>
+      <a href="chapters/chapter-05.html" data-ch="ch5">05 <span>Mistakes</span></a>
+      <a href="chapters/chapter-06.html" data-ch="ch6">06 <span>Networks</span></a>
+      <a href="chapters/chapter-07.html" data-ch="ch7">07 <span>LLMs</span></a>
+      <a href="chapters/chapter-08.html" data-ch="ch8">08 <span>Limits</span></a>
+    </nav>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Hack Club ExplORables · Interactive Science Exhibition</p>
+        <h1 id="hero-title">How does a machine learn?</h1>
+        <p class="hero-lead">
+          Nobody programs an AI with every possible answer. Explore eight dedicated, hands-on chapters—starting from how humans recognise a dog and building all the way up to how ChatGPT generates text.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="chapters/chapter-01.html">Start Chapter 01</a>
+          <a class="btn btn-blue hidden" id="resume-btn" href="chapters/chapter-01.html">Resume</a>
+          <span class="hero-meta">No APIs. Progress saves locally.</span>
+        </div>
+      </div>
+
+      <figure class="hero-diagram" aria-label="Eight-chapter connected learning roadmap">
+        <svg viewBox="0 0 420 250" width="420" height="250" role="img" aria-labelledby="hero-svg-title">
+          <title id="hero-svg-title">Eight connected steps from human learning to AI limits</title>
+          <rect x="8" y="8" width="404" height="234" fill="#EFEDE4" stroke="#181818" stroke-width="1.25"/>
+          <text x="210" y="34" text-anchor="middle" class="svg-label">EIGHT-CHAPTER LEARNING PATH</text>
+          <path d="M72 88 L348 88 C378 88, 378 172, 348 172 L72 172" fill="none" stroke="#181818" stroke-width="1.25" stroke-dasharray="4 3"/>
+          <circle cx="72"  cy="88"  r="17" fill="#F07846" stroke="#181818" stroke-width="1.25"/><text x="72"  y="92"  text-anchor="middle" class="svg-num">01</text><text x="72"  y="121" text-anchor="middle" class="svg-note">Humans</text>
+          <circle cx="164" cy="88"  r="17" fill="#FBFAF5" stroke="#181818" stroke-width="1.25"/><text x="164" y="92"  text-anchor="middle" class="svg-num dark">02</text><text x="164" y="121" text-anchor="middle" class="svg-note">Teaching</text>
+          <circle cx="256" cy="88"  r="17" fill="#FBFAF5" stroke="#181818" stroke-width="1.25"/><text x="256" y="92"  text-anchor="middle" class="svg-num dark">03</text><text x="256" y="121" text-anchor="middle" class="svg-note">Patterns</text>
+          <circle cx="348" cy="88"  r="17" fill="#FBFAF5" stroke="#181818" stroke-width="1.25"/><text x="348" y="92"  text-anchor="middle" class="svg-num dark">04</text><text x="348" y="121" text-anchor="middle" class="svg-note">Predict</text>
+          <circle cx="348" cy="172" r="17" fill="#FBFAF5" stroke="#181818" stroke-width="1.25"/><text x="348" y="176" text-anchor="middle" class="svg-num dark">05</text><text x="348" y="206" text-anchor="middle" class="svg-note">Mistakes</text>
+          <circle cx="256" cy="172" r="17" fill="#FBFAF5" stroke="#181818" stroke-width="1.25"/><text x="256" y="176" text-anchor="middle" class="svg-num dark">06</text><text x="256" y="206" text-anchor="middle" class="svg-note">Networks</text>
+          <circle cx="164" cy="172" r="17" fill="#3157D5" stroke="#181818" stroke-width="1.25"/><text x="164" y="176" text-anchor="middle" class="svg-num">07</text><text x="164" y="206" text-anchor="middle" class="svg-note">ChatGPT</text>
+          <circle cx="72"  cy="172" r="17" fill="#FBFAF5" stroke="#181818" stroke-width="1.25"/><text x="72"  y="176" text-anchor="middle" class="svg-num dark">08</text><text x="72"  y="206" text-anchor="middle" class="svg-note">Limits</text>
+        </svg>
+      </figure>
+    </section>
+
+    <section aria-labelledby="roadmap-title">
+      <div class="hub-progress">
+        <div>
+          <span class="control-label">Your journey</span>
+          <p class="mt-0" style="margin-bottom:0;font-weight:700;">Pick any chapter below or follow them in order from 01 to 08.</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost" id="reset-progress-btn">Reset progress</button>
+      </div>
+
+      <div class="roadmap-list" id="roadmap-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built with plain HTML, CSS, and JavaScript for the Hack Club ExplORables Challenge.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

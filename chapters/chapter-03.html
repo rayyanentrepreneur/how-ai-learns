@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 03: How Does It Find Patterns? — How AI Learns</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-chapter="ch3">
+  <header class="site-header">
+    <div class="header-top">
+      <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>How AI Learns</a>
+      <span class="progress-text" id="progress-text">0 / 8 chapters complete</span>
+    </div>
+    <nav class="chapter-rail" id="chapter-rail" aria-label="Chapter navigation">
+      <a href="../index.html">Hub</a>
+      <a href="chapter-01.html" data-ch="ch1">01 <span>Humans</span></a>
+      <a href="chapter-02.html" data-ch="ch2">02 <span>Teaching</span></a>
+      <a href="chapter-03.html" data-ch="ch3">03 <span>Patterns</span></a>
+      <a href="chapter-04.html" data-ch="ch4">04 <span>Predict</span></a>
+      <a href="chapter-05.html" data-ch="ch5">05 <span>Mistakes</span></a>
+      <a href="chapter-06.html" data-ch="ch6">06 <span>Networks</span></a>
+      <a href="chapter-07.html" data-ch="ch7">07 <span>LLMs</span></a>
+      <a href="chapter-08.html" data-ch="ch8">08 <span>Limits</span></a>
+    </nav>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+  </header>
+
+  <main>
+    <header class="lesson-header">
+      <div class="lesson-meta">
+        <span class="ch-num">Chapter 03 of 08 · Email Spam Detector (Part 1 of 3)</span>
+        <span class="lesson-badge" id="lesson-badge">In progress</span>
+      </div>
+      <h1>How Does It Find Patterns?</h1>
+      <p class="ch-lead">Imagine opening your inbox and finding 100 emails. Some are important, some are advertisements, and some are suspicious. <strong>How would a computer tell them apart?</strong></p>
+    </header>
+
+    <section class="lesson-block">
+      <span class="step-tag">Everyday understanding</span>
+      <h2>Turning clues into numbers</h2>
+      <p>When you glance at an email saying <em>“URGENT! Click this link to claim your prize!”</em>, you instantly feel suspicious. A computer has no gut feeling—it only understands numbers.</p>
+      <p>So we measure two simple clues for every email: how many <strong>suspicious links</strong> it contains, and how many <strong>urgency words</strong> it uses. Once every email becomes a pair of numbers, we can plot it as a dot on a map.</p>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Real-world examples</span>
+      <h2>Other systems that measure features</h2>
+      <div class="examples-grid">
+        <div class="example-card"><strong>Music apps</strong><p>Songs can be described by tempo, loudness, and energy—turning sound into coordinates so similar tracks sit nearby.</p></div>
+        <div class="example-card orange"><strong>Weather forecasts</strong><p>Temperature, humidity, air pressure, and wind speed are numeric clues plotted across time to spot storm patterns.</p></div>
+        <div class="example-card"><strong>Bank fraud alerts</strong><p>Transaction amount, location, and time of day help systems notice purchases that look unusual compared to past habits.</p></div>
+      </div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Interactive experiment</span>
+      <h2>Explore the email pattern map</h2>
+      <p>Hover or click any dot to inspect the actual email and its measured clues. Toggle between <strong>4 emails</strong> and <strong>10 emails</strong>—or click anywhere on the map to add your own example.</p>
+
+      <div class="exp-grid plot-grid mt-sm">
+        <div class="panel">
+          <div class="panel-top">
+            <span class="panel-title">Email Map: Suspicious links vs. Urgency words</span>
+            <div class="legend">
+              <span class="legend-item"><i class="swatch blue"></i>Normal</span>
+              <span class="legend-item"><i class="swatch orange"></i>Spam</span>
+            </div>
+          </div>
+          <svg id="ch3-plot" class="plot-svg" viewBox="0 0 460 320" role="img" aria-label="Scatter plot showing normal and spam emails by suspicious links and urgency words"></svg>
+          <p class="hint">Hover or click any dot to read its subject—or click empty space to add a new email.</p>
+        </div>
+
+        <div class="panel stack">
+          <div class="email-preview" id="ch3-preview" aria-live="polite">
+            <span class="control-label">Selected email</span>
+            <p class="email-subject" id="ch3-email-subject">“Your school timetable has been updated.”</p>
+            <p class="email-meta" id="ch3-email-meta">Label: Normal · Suspicious links: 0.4 · Urgency words: 0.5</p>
+          </div>
+          <div>
+            <span class="control-label">1. Switch dataset size</span>
+            <div class="btn-row mt-xs">
+              <button type="button" class="btn btn-sm btn-primary" id="ch3-small">Small (4 emails)</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="ch3-full">Larger (10 emails)</button>
+            </div>
+          </div>
+          <div>
+            <span class="control-label">2. Click map to add a new email</span>
+            <div class="segmented mt-xs" role="group" aria-label="Email category to add">
+              <button type="button" class="seg-btn is-active" data-ch3-mode="normal">Add Normal</button>
+              <button type="button" class="seg-btn" data-ch3-mode="spam">Add Spam</button>
+            </div>
+          </div>
+          <div class="mini-guide">
+            <p><strong>Key terms:</strong></p>
+            <ol>
+              <li><strong>Data:</strong> Information collected about the emails.</li>
+              <li><strong>Features:</strong> The measured clues (links &amp; urgency words).</li>
+              <li><strong>Similarity:</strong> How close two dots sit on the map.</li>
+              <li><strong>Patterns:</strong> Groups that emerge across many examples.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Under the hood</span>
+      <h2>Why feature selection matters</h2>
+      <p>Choosing informative features—like suspicious links and urgency words—creates clean separation between normal and spam emails. Poor features (like “sent on a Tuesday”) would scatter both groups on top of each other.</p>
+      <details class="hood-drawer">
+        <summary>Go deeper: correlation, overlap &amp; limitations</summary>
+        <p>Two emails with identical link and urgency counts can still have different labels (for example, a real urgent bank alert vs. a phishing email). Also, noticing a <strong>pattern</strong> (correlation) never proves <strong>causation</strong>. Real spam filters use thousands of features—sender reputation, domain history, HTML structure, and language embeddings—not just two numbers.</p>
+      </details>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Knowledge check</span>
+      <div class="quiz-box" data-quiz="ch3"></div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Chapter summary</span>
+      <ul class="summary-list">
+        <li>Computers convert real-world items into numeric <strong>features</strong>.</li>
+        <li>Similar examples sit close together on a feature map and form visible <strong>patterns</strong>.</li>
+        <li>More representative examples make group boundaries clearer—though exceptions still happen.</li>
+      </ul>
+    </section>
+
+    <nav class="chapter-pager" aria-label="Previous and next chapter">
+      <a class="pager-link" href="chapter-02.html">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-title">02 · Teaching a Machine</span>
+        <span class="pager-preview">Label fruits and fill machine memory</span>
+      </a>
+      <a class="pager-link next" href="chapter-04.html">
+        <span class="pager-dir">Next chapter →</span>
+        <span class="pager-title">04 · How Does AI Make Predictions?</span>
+        <span class="pager-preview">Classify a brand-new mystery email using nearest neighbours</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>How AI Learns · Chapter 03 · Built with plain HTML, CSS, and JavaScript.</p>
+  </footer>
+  <script src="../data.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

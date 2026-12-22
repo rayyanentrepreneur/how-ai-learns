@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 06: Inside an Artificial Neural Network — How AI Learns</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-chapter="ch6">
+  <header class="site-header">
+    <div class="header-top">
+      <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>How AI Learns</a>
+      <span class="progress-text" id="progress-text">0 / 8 chapters complete</span>
+    </div>
+    <nav class="chapter-rail" id="chapter-rail" aria-label="Chapter navigation">
+      <a href="../index.html">Hub</a>
+      <a href="chapter-01.html" data-ch="ch1">01 <span>Humans</span></a>
+      <a href="chapter-02.html" data-ch="ch2">02 <span>Teaching</span></a>
+      <a href="chapter-03.html" data-ch="ch3">03 <span>Patterns</span></a>
+      <a href="chapter-04.html" data-ch="ch4">04 <span>Predict</span></a>
+      <a href="chapter-05.html" data-ch="ch5">05 <span>Mistakes</span></a>
+      <a href="chapter-06.html" data-ch="ch6">06 <span>Networks</span></a>
+      <a href="chapter-07.html" data-ch="ch7">07 <span>LLMs</span></a>
+      <a href="chapter-08.html" data-ch="ch8">08 <span>Limits</span></a>
+    </nav>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+  </header>
+
+  <main>
+    <header class="lesson-header">
+      <div class="lesson-meta">
+        <span class="ch-num">Chapter 06 of 08</span>
+        <span class="lesson-badge" id="lesson-badge">In progress</span>
+      </div>
+      <h1>Inside an Artificial Neural Network</h1>
+      <p class="ch-lead">What if a problem is far too complex for two features and nearest-neighbour voting? That’s where teams of simple mathematical units—<strong>neural networks</strong>—take over.</p>
+    </header>
+
+    <section class="lesson-block">
+      <span class="step-tag">Everyday understanding</span>
+      <h2>A small committee of vote-weighers</h2>
+      <p>Imagine deciding whether to bring an umbrella. One friend mostly watches dark clouds; another mostly checks the weather app. You trust each friend a slightly different amount—that trust is a <strong>weight</strong>.</p>
+      <p>An artificial neural network stacks layers of simple calculators that multiply incoming numbers by weights, add them together, and pass a smooth score to the next layer.</p>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Real-world examples</span>
+      <h2>Where neural networks shine</h2>
+      <div class="examples-grid">
+        <div class="example-card"><strong>Speech recognition</strong><p>Voice assistants turn sound waves into text by stacking layers that spot pitch, syllables, and words.</p></div>
+        <div class="example-card orange"><strong>Image understanding</strong><p>Early layers detect edges and corners; deeper layers combine them into wheels, eyes, faces, or street signs.</p></div>
+        <div class="example-card"><strong>Language translation</strong><p>Networks map relationships across whole sentences rather than swapping one dictionary word at a time.</p></div>
+      </div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Interactive experiment</span>
+      <h2>Live 2 → 3 → 1 Artificial Neural Network</h2>
+      <p>Move the sliders to change the inputs and two connection weights. Watch line thickness, wire color, and the <strong>sigmoid</strong> output update live—then press <strong>Send signal pulse</strong> to trace the flow across layers.</p>
+
+      <div class="panel mt-sm">
+        <div class="exp-grid nn-grid">
+          <div>
+            <div class="panel-top">
+              <span class="panel-title">2 Inputs → 3 Hidden → 1 Output</span>
+              <button type="button" class="btn btn-sm btn-primary" id="ch6-pulse">Send signal pulse</button>
+            </div>
+            <svg id="ch6-svg" class="nn-svg" viewBox="0 0 460 250" role="img" aria-label="Interactive 2-3-1 artificial neural network diagram"></svg>
+            <p class="hint">Cobalt wires push the score up; orange wires push it down. Thickness reflects weight strength.</p>
+          </div>
+
+          <div class="stack">
+            <div class="slider-group">
+              <label for="nn-size">Input: Size <strong id="nn-size-v">0.60</strong></label>
+              <input id="nn-size" type="range" min="0" max="1" step="0.05" value="0.6">
+            </div>
+            <div class="slider-group">
+              <label for="nn-sour">Input: Sourness <strong id="nn-sour-v">0.70</strong></label>
+              <input id="nn-sour" type="range" min="0" max="1" step="0.05" value="0.7">
+            </div>
+            <hr class="hairline">
+            <div class="slider-group">
+              <label for="nn-w1">Weight: Size → Hidden A <strong id="nn-w1-v">1.2</strong></label>
+              <input id="nn-w1" type="range" min="-2.5" max="2.5" step="0.1" value="1.2">
+            </div>
+            <div class="slider-group">
+              <label for="nn-w2">Weight: Sourness → Hidden B <strong id="nn-w2-v">1.4</strong></label>
+              <input id="nn-w2" type="range" min="-2.5" max="2.5" step="0.1" value="1.4">
+            </div>
+            <div class="result-box" aria-live="polite">
+              <p class="result-kicker">Live sigmoid output</p>
+              <p class="result-main" id="ch6-out">Citrus score: 64%</p>
+              <p class="result-why">Real training adjusts thousands or billions of weights like these to minimize error.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Under the hood</span>
+      <h2>Weighted sums &amp; activation functions</h2>
+      <p>Every hidden and output neuron computes a weighted sum, then applies an <strong>activation function</strong> (here, <em>sigmoid</em>) to squash the result smoothly between <code>0</code> and <code>1</code>.</p>
+      <div class="math-box">sigmoid(x) = 1 / (1 + e⁻ˣ)   where x = w₁·input₁ + w₂·input₂ + bias</div>
+      <details class="hood-drawer">
+        <summary>Go deeper: artificial neurons are NOT biological brains</summary>
+        <p>Despite the name, artificial neurons are simple mathematical formulas—not living cells with feelings or consciousness. Biological brains use complex chemical and electrical spikes, require tiny amounts of energy, and learn very differently from matrix multiplication on GPUs.</p>
+      </details>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Knowledge check</span>
+      <div class="quiz-box" data-quiz="ch6"></div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Chapter summary</span>
+      <ul class="summary-list">
+        <li>Information flows forward through input, hidden, and output layers.</li>
+        <li><strong>Weights</strong> control how strongly one neuron influences another.</li>
+        <li>Activation functions like <code>sigmoid</code> let networks model smooth, nonlinear patterns.</li>
+      </ul>
+    </section>
+
+    <nav class="chapter-pager" aria-label="Previous and next chapter">
+      <a class="pager-link" href="chapter-05.html">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-title">05 · How Does AI Learn From Mistakes?</span>
+        <span class="pager-preview">Fix a mislabelled email and watch predictions change</span>
+      </a>
+      <a class="pager-link next" href="chapter-07.html">
+        <span class="pager-dir">Next chapter →</span>
+        <span class="pager-title">07 · How Does ChatGPT Generate Text?</span>
+        <span class="pager-preview">Tokenise sentences, predict next tokens, and explore transformers</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>How AI Learns · Chapter 06 · Built with plain HTML, CSS, and JavaScript.</p>
+  </footer>
+  <script src="../data.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

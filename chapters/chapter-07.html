@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 07: How Does ChatGPT Learn to Generate Text? — How AI Learns</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-chapter="ch7">
+  <header class="site-header">
+    <div class="header-top">
+      <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>How AI Learns</a>
+      <span class="progress-text" id="progress-text">0 / 8 chapters complete</span>
+    </div>
+    <nav class="chapter-rail" id="chapter-rail" aria-label="Chapter navigation">
+      <a href="../index.html">Hub</a>
+      <a href="chapter-01.html" data-ch="ch1">01 <span>Humans</span></a>
+      <a href="chapter-02.html" data-ch="ch2">02 <span>Teaching</span></a>
+      <a href="chapter-03.html" data-ch="ch3">03 <span>Patterns</span></a>
+      <a href="chapter-04.html" data-ch="ch4">04 <span>Predict</span></a>
+      <a href="chapter-05.html" data-ch="ch5">05 <span>Mistakes</span></a>
+      <a href="chapter-06.html" data-ch="ch6">06 <span>Networks</span></a>
+      <a href="chapter-07.html" data-ch="ch7">07 <span>LLMs</span></a>
+      <a href="chapter-08.html" data-ch="ch8">08 <span>Limits</span></a>
+    </nav>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+  </header>
+
+  <main>
+    <header class="lesson-header">
+      <div class="lesson-meta">
+        <span class="ch-num">Chapter 07 of 08</span>
+        <span class="lesson-badge" id="lesson-badge">In progress</span>
+      </div>
+      <h1>How Does ChatGPT Learn to Generate Text?</h1>
+      <p class="ch-lead">How can a computer write a sentence it has <strong>never written before</strong>? Everything from earlier chapters—data, patterns, probabilities, and neural networks—comes together here.</p>
+    </header>
+
+    <section class="lesson-block">
+      <span class="step-tag">Step 1 · Learning from text</span>
+      <h2>Reading language at massive scale</h2>
+      <p>Large language models (LLMs) are trained on huge collections of books, articles, websites, and code. During training, the model repeatedly plays a simple fill-in-the-blank game: <em>“Given the text so far, what piece comes next?”</em></p>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Step 2 · Interactive Tokeniser</span>
+      <h2>Breaking sentences into tokens</h2>
+      <p>Computers do not read whole sentences at once. They chop text into small chunks called <strong>tokens</strong>—which are often whole words, but longer words get split into subword pieces. Try typing your own sentence below:</p>
+      <div class="panel mt-sm">
+        <div class="panel-top">
+          <span class="panel-title">Subword token chips</span>
+          <span class="panel-meta" id="ch7-tok-count">0 tokens</span>
+        </div>
+        <input id="ch7-tok-in" class="text-input full-w" type="text" value="Machines are learning unbelievable patterns!" aria-label="Sentence to split into tokens">
+        <div class="token-strip" id="ch7-tokens" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Steps 3, 4 &amp; 5 · Prediction, Probability &amp; Generation</span>
+      <h2>Watch a sentence grow one token at a time</h2>
+      <p>Start with <em>“the sun rises in the”</em> to inspect the candidate next-token probabilities. Click any token to append it, or press <strong>Generate next token</strong> / <strong>Auto-generate</strong> to watch the context update step by step.</p>
+
+      <div class="exp-grid two-col mt-sm">
+        <div class="panel">
+          <span class="panel-title">Sentence context</span>
+          <div class="input-row mt-xs">
+            <input id="ch7-in" class="text-input" type="text" value="the sun rises in the" aria-label="Sentence beginning">
+            <button type="button" class="btn btn-primary" id="ch7-predict">Predict</button>
+          </div>
+          <div class="preset-row mt-xs" id="ch7-starters"></div>
+
+          <hr class="hairline">
+          <span class="panel-title">Step-by-step &amp; auto generator</span>
+          <div class="btn-row mt-xs">
+            <button type="button" class="btn btn-sm btn-blue" id="ch7-step">Generate next token</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="ch7-auto">Auto-generate</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="ch7-reset">Reset</button>
+          </div>
+          <p class="hint" id="ch7-gen-log" aria-live="polite">Existing context → candidate probabilities → selected token → updated context.</p>
+
+          <details class="corpus-drawer">
+            <summary>Inspect all 21 tiny sentences in this demo</summary>
+            <ul id="ch7-corpus"></ul>
+          </details>
+        </div>
+
+        <div class="panel">
+          <div class="panel-top">
+            <span class="panel-title">Next-token probability distribution</span>
+            <span class="panel-meta" id="ch7-ctx">Matched "in the"</span>
+          </div>
+          <div class="bars" id="ch7-bars" aria-live="polite"></div>
+          <p class="hint">Click any token above to append it and watch the probabilities shift.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Step 6 · Connecting to real LLMs</span>
+      <h2>From word counters to modern Transformers</h2>
+      <div class="term-row compact">
+        <div><strong>Transformer</strong><br>The modern neural network architecture designed to process entire sequences of tokens in parallel.</div>
+        <div><strong>Attention</strong><br>Lets the model weigh which earlier words matter most when predicting the next token.</div>
+        <div><strong>Pretraining</strong><br>Reading enormous text collections to learn general next-token prediction.</div>
+        <div><strong>Fine-tuning</strong><br>Follow-up training with examples and human feedback so answers become helpful and safe.</div>
+      </div>
+      <details class="hood-drawer">
+        <summary>Go deeper: demo vs. real ChatGPT</summary>
+        <p>This interactive demo counts word pairs inside 21 short sentences—it is <strong>not</strong> equivalent to ChatGPT’s training process. Real LLMs do not search a database of saved answers, and they do not understand the world like humans. They use deep transformer networks with billions of tuned parameters to compute probabilities over tens of thousands of tokens.</p>
+      </details>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Knowledge check</span>
+      <div class="quiz-box" data-quiz="ch7"></div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Chapter summary</span>
+      <ul class="summary-list">
+        <li>Text is split into <strong>tokens</strong>, which can be full words or smaller subword pieces.</li>
+        <li>LLMs calculate a probability distribution over possible next tokens, pick one, and repeat.</li>
+        <li><strong>Transformers</strong> and <strong>attention</strong> let real models track long-range context far better than simple word counters.</li>
+      </ul>
+    </section>
+
+    <nav class="chapter-pager" aria-label="Previous and next chapter">
+      <a class="pager-link" href="chapter-06.html">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-title">06 · Inside an Artificial Neural Network</span>
+        <span class="pager-preview">Explore weights, sigmoid math, and signal pulses</span>
+      </a>
+      <a class="pager-link next" href="chapter-08.html">
+        <span class="pager-dir">Next chapter →</span>
+        <span class="pager-title">08 · When &amp; Why Does AI Get Things Wrong?</span>
+        <span class="pager-preview">Test dataset bias and AI hallucinations</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>How AI Learns · Chapter 07 · Built with plain HTML, CSS, and JavaScript.</p>
+  </footer>
+  <script src="../data.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

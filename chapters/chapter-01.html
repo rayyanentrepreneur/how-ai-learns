@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 01: How Do Humans Learn? — How AI Learns</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-chapter="ch1">
+  <header class="site-header">
+    <div class="header-top">
+      <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>How AI Learns</a>
+      <span class="progress-text" id="progress-text">0 / 8 chapters complete</span>
+    </div>
+    <nav class="chapter-rail" id="chapter-rail" aria-label="Chapter navigation">
+      <a href="../index.html">Hub</a>
+      <a href="chapter-01.html" data-ch="ch1">01 <span>Humans</span></a>
+      <a href="chapter-02.html" data-ch="ch2">02 <span>Teaching</span></a>
+      <a href="chapter-03.html" data-ch="ch3">03 <span>Patterns</span></a>
+      <a href="chapter-04.html" data-ch="ch4">04 <span>Predict</span></a>
+      <a href="chapter-05.html" data-ch="ch5">05 <span>Mistakes</span></a>
+      <a href="chapter-06.html" data-ch="ch6">06 <span>Networks</span></a>
+      <a href="chapter-07.html" data-ch="ch7">07 <span>LLMs</span></a>
+      <a href="chapter-08.html" data-ch="ch8">08 <span>Limits</span></a>
+    </nav>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+  </header>
+
+  <main>
+    <header class="lesson-header">
+      <div class="lesson-meta">
+        <span class="ch-num">Chapter 01 of 08</span>
+        <span class="lesson-badge" id="lesson-badge">In progress</span>
+      </div>
+      <h1>How Do Humans Learn?</h1>
+      <p class="ch-lead">Before talking about computers or artificial intelligence, let’s ask a simpler question: <strong>how did YOU learn to recognise a dog?</strong></p>
+    </header>
+
+    <section class="lesson-block">
+      <span class="step-tag">Everyday understanding</span>
+      <h2>Learning without a rulebook</h2>
+      <p>Think back to when you were young. Nobody handed you a thick manual describing every dog breed’s exact ear angle, fur length, and snout width. Instead, you met a few dogs, heard someone say “that’s a dog,” and saw cats, squirrels, and birds for contrast.</p>
+      <p>Over time, your brain quietly blended all those observations into a flexible idea of “dogness”—so even when you meet a breed you have never seen before, you can still recognise it.</p>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Real-world examples</span>
+      <h2>You already do this everywhere</h2>
+      <div class="examples-grid">
+        <div class="example-card"><strong>Reading handwriting</strong><p>Every friend writes the letter “a” differently, yet you read their notes effortlessly because you’ve seen thousands of examples.</p></div>
+        <div class="example-card orange"><strong>Spotting a friend’s voice</strong><p>You can recognise a friend calling your name in a loud hallway after only two words—without memorizing audio waveforms.</p></div>
+        <div class="example-card"><strong>Learning music genres</strong><p>After hearing enough jazz or rock songs, you can guess the style of a brand-new song within seconds.</p></div>
+      </div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Visual explanation</span>
+      <h2>Experience builds an internal pattern</h2>
+      <figure class="visual-frame">
+        <svg viewBox="0 0 640 130" role="img" aria-label="Flow diagram: seeing examples, noticing clues, recognising a new example">
+          <rect x="10" y="25" width="175" height="80" fill="#EFEDE4" stroke="#181818" stroke-width="1.25"/>
+          <text x="97" y="57" text-anchor="middle" class="svg-label">SEE EXAMPLES</text>
+          <text x="97" y="79" text-anchor="middle" class="svg-note">Dogs, cats, foxes</text>
+          <path d="M185 65 L228 65" stroke="#181818" stroke-width="1.5"/>
+          <polygon points="234,65 224,59 224,71" fill="#181818"/>
+          <rect x="234" y="25" width="175" height="80" fill="#E6EBFA" stroke="#3157D5" stroke-width="1.5"/>
+          <text x="321" y="57" text-anchor="middle" class="svg-label">NOTICE CLUES</text>
+          <text x="321" y="79" text-anchor="middle" class="svg-note">Ears, snout, nose</text>
+          <path d="M409 65 L452 65" stroke="#181818" stroke-width="1.5"/>
+          <polygon points="458,65 448,59 448,71" fill="#181818"/>
+          <rect x="458" y="25" width="172" height="80" fill="#FCEBE3" stroke="#F07846" stroke-width="1.5"/>
+          <text x="544" y="57" text-anchor="middle" class="svg-label">NEW ANIMAL</text>
+          <text x="544" y="79" text-anchor="middle" class="svg-note">Instant recognition</text>
+        </svg>
+        <figcaption class="visual-caption">Repeated exposure lets us generalize from familiar examples to new ones.</figcaption>
+      </figure>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Interactive experiment</span>
+      <h2>Can you spot the dogs?</h2>
+      <p>Below are five illustrated animals you have never met before. Select every animal you think is a dog, then press <strong>Check my guesses</strong> to inspect their clues.</p>
+      <div class="panel mt-sm">
+        <div class="panel-top">
+          <span class="panel-title">Tap every animal you think is a dog</span>
+          <span class="panel-meta" id="ch1-meta">0 selected</span>
+        </div>
+        <div class="animal-grid" id="ch1-animals" role="group" aria-label="Five illustrated animals"></div>
+        <div class="btn-row mt-sm">
+          <button type="button" class="btn btn-primary" id="ch1-check">Check my guesses</button>
+          <button type="button" class="btn btn-ghost" id="ch1-reset">Clear</button>
+        </div>
+        <div class="feedback-strip" id="ch1-feedback" aria-live="polite">Tap the animals you think are dogs, then check your guesses.</div>
+      </div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Under the hood</span>
+      <h2>An analogy—not an identical copy</h2>
+      <p>This human example is a helpful starting point, but it is only an <strong>analogy</strong>. Human brains learn using biology, physical touch, emotions, and common sense—often from just one or two experiences.</p>
+      <details class="hood-drawer">
+        <summary>Go deeper: human vs. machine generalization</summary>
+        <p>Humans generalize with rich world knowledge: a child who sees two golden retrievers can immediately tell a poodle is also a dog. A computer starts with zero common sense and must convert images, sounds, or text into arrays of numbers, usually needing far more examples to find reliable statistical patterns.</p>
+      </details>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Knowledge check</span>
+      <div class="quiz-box" data-quiz="ch1"></div>
+    </section>
+
+    <section class="lesson-block">
+      <span class="step-tag">Chapter summary</span>
+      <h2>What you discovered</h2>
+      <ul class="summary-list">
+        <li>We rarely learn everyday categories from strict written rules.</li>
+        <li>Seeing multiple examples helps us spot shared clues and recognize unfamiliar items.</li>
+        <li>Human learning introduces the core idea—but machines implement it very differently using numbers.</li>
+      </ul>
+    </section>
+
+    <nav class="chapter-pager" aria-label="Previous and next chapter">
+      <a class="pager-link" href="../index.html">
+        <span class="pager-dir">← Back</span>
+        <span class="pager-title">Learning Roadmap</span>
+        <span class="pager-preview">See all 8 chapters and progress</span>
+      </a>
+      <a class="pager-link next" href="chapter-02.html">
+        <span class="pager-dir">Next chapter →</span>
+        <span class="pager-title">02 · Teaching a Machine</span>
+        <span class="pager-preview">Sort six fruits and discover examples, labels, and training data</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>How AI Learns · Chapter 01 · Built with plain HTML, CSS, and JavaScript.</p>
+  </footer>
+  <script src="../data.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>
